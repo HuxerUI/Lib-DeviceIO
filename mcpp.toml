@@ -1,0 +1,40 @@
+[package]
+name     = "Lib-DeviceIO"
+version  = "0.1.0"
+standard = "c++23"
+
+# The library's public identity. huxerui.rules derives the resource namespace from it the way the CMake
+# declaration does, so both declarations project the same library. `name`, `id`, and `namespace` are the
+# identity `huxerui platform add` gives to the platform packages it writes.
+[package.metadata.huxerui]
+library   = "HuxerUI::DeviceIO"
+resources = "resources"
+name      = "DeviceIO"
+id        = "org.huxerui.lib.deviceio"
+namespace = "huxerui::deviceio"
+# Keep the public import name DeviceIO while the package retains its Lib-DeviceIO identity.
+cpp_modules_gen = false
+
+[dependencies]
+huxerui.huxerui = "0.5.5"
+
+[targets.huxerui_deviceio]
+kind = "lib"
+
+# The module an mcpp consumer imports; a CMake consumer includes the headers.
+[lib]
+path = "modules/DeviceIO.cppm"
+
+[build]
+# huxerui.rules selects the sources and transforms composables.
+sources      = []
+include_dirs = ["include"]
+
+[target.'cfg(os = "windows")'.runtime]
+libraries = ["advapi32", "cfgmgr32", "ole32", "setupapi"]
+
+[target.'cfg(os = "macos")'.runtime]
+frameworks = ["CoreFoundation", "IOKit", "Security"]
+
+[target.'cfg(env = "android")'.runtime]
+libraries = ["log"]

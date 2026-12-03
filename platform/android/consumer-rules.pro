@@ -1,0 +1,2 @@
+-keep class org.huxerui.lib.deviceio.UsbHostBridge { *; }
+-keep class org.huxerui.lib.deviceio.UsbHostBridge$DeviceRecord { *; }

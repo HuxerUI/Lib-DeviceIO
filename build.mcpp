@@ -1,0 +1,46 @@
+// The build program: huxerui.rules arrives through the huxerui dependency and schedules the composable transform
+// for the library's sources and the resource compiler for its resources.
+
+import std;
+import mcpp;
+import huxerui.rules;
+
+int main() {
+    const std::string_view platform = mcpp::target_os();
+    const bool android = std::string_view(mcpp::target_env()) == "android";
+    const bool windows = platform == "windows";
+    const bool macos = platform == "macos";
+    if (android || windows || macos || platform == "linux") {
+        const std::string root = mcpp::manifest_dir();
+        const std::string usb = root + "/third_party/libusb";
+        mcpp::include_dir(usb.c_str());
+        mcpp::include_dir((usb + "/libusb").c_str());
+        mcpp::cxxflag(windows ? "/DDEVICEIO_USB_BACKEND" : "-DDEVICEIO_USB_BACKEND");
+        const auto usb_source = [&](std::string_view file) {
+            mcpp::source((usb + "/libusb/" + std::string(file)).c_str());
+        };
+        for (const auto file : {"core.c", "descriptor.c", "hotplug.c", "io.c", "strerror.c", "sync.c"}) {
+            usb_source(file);
+        }
+        if (windows) {
+            mcpp::source((root + "/platform/windows/src/system_serial.cpp").c_str());
+            for (const auto file : {"os/events_windows.c", "os/threads_windows.c", "os/windows_common.c",
+                                    "os/windows_hotplug.c", "os/windows_usbdk.c", "os/windows_winusb.c"}) {
+                usb_source(file);
+            }
+        } else {
+            usb_source("os/events_posix.c");
+            usb_source("os/threads_posix.c");
+            if (macos) {
+                usb_source("os/darwin_usb.c");
+            } else {
+                usb_source("os/linux_usbfs.c");
+                usb_source("os/linux_netlink.c");
+            }
+        }
+        if (android) {
+            mcpp::source((root + "/platform/android/src/main/cpp/usb_provider.cpp").c_str());
+        }
+    }
+    return huxerui::rules::configure({}) ? 0 : 1;
+}

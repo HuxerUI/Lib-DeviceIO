@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=DeviceIO Preview
+Exec=example_device_io
+Icon=example_device_io
+Categories=Utility;
+Terminal=false
