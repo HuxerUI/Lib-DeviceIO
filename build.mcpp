@@ -15,7 +15,7 @@ int main() {
         const std::string usb = root + "/third_party/libusb";
         mcpp::include_dir(usb.c_str());
         mcpp::include_dir((usb + "/libusb").c_str());
-        mcpp::cxxflag(windows ? "/DDEVICEIO_USB_BACKEND" : "-DDEVICEIO_USB_BACKEND");
+        mcpp::cxxflag("-DDEVICEIO_USB_BACKEND");
         const auto usb_source = [&](std::string_view file) {
             mcpp::source((usb + "/libusb/" + std::string(file)).c_str());
         };

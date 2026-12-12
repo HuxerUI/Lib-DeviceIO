@@ -2,6 +2,9 @@
 
 #ifdef DEVICEIO_USB_BACKEND
 
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <libusb.h>
 
 #include <algorithm>

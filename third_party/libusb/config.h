@@ -26,6 +26,7 @@
 #else
 #define _GNU_SOURCE 1
 #define HAVE_ASM_TYPES_H 1
+#define HAVE_CLOCK_GETTIME 1
 #define HAVE_PIPE2 1
 #define HAVE_EVENTFD 1
 #define HAVE_TIMERFD 1
