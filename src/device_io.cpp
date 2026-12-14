@@ -454,7 +454,7 @@ public:
     });
     if (lease->removed) co_return Failure<DeviceResult<SerialConnection>>(TerminalError(Code::Disconnected));
     if (!configured.Succeeded()) co_return Failure<DeviceResult<SerialConnection>>(configured.Error());
-    auto session = std::make_shared<SerialSession>(std::move(configured).Value().backend, lease, settings);
+    auto session = std::make_shared<SerialSession>(std::move(configured->backend), lease, settings);
     lease->session = session;
     co_return DeviceResult<SerialConnection>::Success(SerialConnection(std::move(session)));
   }
