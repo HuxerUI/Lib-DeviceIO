@@ -11,9 +11,6 @@ endif ()
 project(device_io VERSION 0.1.0 LANGUAGES NONE)
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
-if (HUXERUI_PROJECT_PLAN_ONLY)
-    return()
-endif ()
 
 file(GLOB_RECURSE LIBRARY_SOURCE_FILES CONFIGURE_DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
@@ -52,6 +49,14 @@ if (APPLE AND NOT IOS)
             "${CMAKE_CURRENT_SOURCE_DIR}/platform/macos/src/*.mm"
     )
     list(APPEND LIBRARY_SOURCE_FILES ${LIBRARY_MACOS_SOURCE_FILES})
+elseif (IOS)
+    file(GLOB_RECURSE LIBRARY_IOS_SOURCE_FILES CONFIGURE_DEPENDS
+            "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/src/*.cpp"
+            "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/src/*.cc"
+            "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/src/*.cxx"
+            "${CMAKE_CURRENT_SOURCE_DIR}/platform/ios/src/*.mm"
+    )
+    list(APPEND LIBRARY_SOURCE_FILES ${LIBRARY_IOS_SOURCE_FILES})
 endif ()
 if (EMSCRIPTEN)
     file(GLOB_RECURSE LIBRARY_WEB_SOURCE_FILES CONFIGURE_DEPENDS
@@ -65,22 +70,21 @@ endif ()
 huxerui_add_library(huxerui_deviceio
         SOURCES
             ${LIBRARY_SOURCE_FILES}
-        RESOURCES
-            resources
-        RESOURCE_NAMESPACE
-            huxerui_deviceio
+        PUBLIC_INCLUDES
+            "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+            "$<INSTALL_INTERFACE:include>"
 )
 
 add_library(HuxerUI::DeviceIO ALIAS huxerui_deviceio)
 
+huxerui_add_resources(huxerui_deviceio
+        ROOT resources
+        NAMESPACE huxerui_deviceio
+)
+
 if (HUXERUI_LIBRARY_GRAPH_ONLY)
     return()
 endif ()
-
-target_include_directories(huxerui_deviceio PUBLIC
-        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
-        "$<INSTALL_INTERFACE:include>"
-)
 
 if (ANDROID OR WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux" OR (APPLE AND NOT IOS))
     enable_language(C)
