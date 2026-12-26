@@ -5,7 +5,7 @@ module;
 #include <typeinfo>
 #include <huxerui/deviceio.h>
 
-export module DeviceIO;
+export module huxerui.deviceio;
 
 export import huxerui;
 

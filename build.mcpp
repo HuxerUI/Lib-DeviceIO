@@ -42,5 +42,5 @@ int main() {
             mcpp::source((root + "/platform/android/src/main/cpp/usb_provider.cpp").c_str());
         }
     }
-    return huxerui::rules::configure({}) ? 0 : 1;
+    return huxerui::rules::configure() ? 0 : 1;
 }

@@ -7,10 +7,11 @@ standard = "c++23"
 [package.metadata.huxerui]
 name = "DeviceIO Preview"
 id   = "org.huxerui.lib.deviceio.preview"
+resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
-Lib-DeviceIO = { path = "../.." }
+huxerui.huxerui = "0.9.6"
+huxerui.deviceio = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
 # The platform shell owns the process entry, so each desktop and Apple platform names its own. On
